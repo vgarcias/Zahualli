@@ -1,0 +1,55 @@
+# Builds Windows (installer + portable), macOS (.dmg) and Linux (.tar.gz + AppImage) on GitHub.
+# The Rust project lives in app/ (all run steps execute there).
+# Push a tag like v0.1.0 (or run it by hand) and download the files from the run's artifacts.
+name: release
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: choco install innosetup -y
+      - run: powershell -ExecutionPolicy Bypass -File packaging\build-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            app/dist/windows/*.zip
+            app/dist/windows/*.exe
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: bash packaging/build-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: app/dist/macos/*.dmg
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libxkbcommon-dev libwayland-dev libfuse2
+      - run: |
+          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage -O /usr/local/bin/appimagetool
+          chmod +x /usr/local/bin/appimagetool
+      - run: bash packaging/build-linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            app/dist/linux/*.tar.gz
+            app/dist/linux/*.AppImage

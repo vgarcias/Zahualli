@@ -1,0 +1,63 @@
+# ── Sesión del agente / telemetría (pesados, privados, se regeneran) ──
+agent-session.jsonl
+build-activity.log
+usage.json
+feed.json
+inbox/
+pinned/*.log
+
+# ── Verificaciones generadas (capturas de cada ronda) ──
+checks/round-*/
+checks/asks/
+
+# ── Investigación (carpeta completa) y archivos de bloqueo temporales ──
+investigation.cany/
+*.lock
+!Cargo.lock
+
+# ── Rust / compilación (respaldo de app/.gitignore) ──
+target/
+**/*.rs.bk
+*.pdb
+
+# ── Distribución y capturas de la app ──
+app/dist/
+app/shots/
+
+# ── Logs genéricos ──
+*.log
+
+# ── Notas y archivos de trabajo ──
+app/notes/
+*.txt
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.venv/
+
+# ── Secretos / entorno ──
+.env
+.env.*
+!.env.example
+
+# ── Sistema operativo ──
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# ── Editores / IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Material de análisis del programa original (no se publica) ──
+craft.json
+capture/
+app/MECHANICS.md
+app/mechanics.json
